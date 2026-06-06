@@ -1,0 +1,37 @@
+<app-page-header title="Projects" subtitle="Manage your project portfolio">
+  <a routerLink="/projects/new" class="btn btn--primary">New project</a>
+</app-page-header>
+
+@if (loading()) {
+  <app-loading-spinner message="Loading projects..." />
+} @else if (error()) {
+  <app-error-state message="Could not load projects." (retry)="load()" />
+} @else if (!projects().length) {
+  <app-empty-state
+    title="No projects yet"
+    message="Create your first project to start organizing work."
+    actionLabel="Create project"
+    actionLink="/projects/new"
+  />
+} @else {
+  <div class="data-grid">
+    @for (project of projects(); track project.id) {
+      <article class="data-card card">
+        <h3>{{ project.name }}</h3>
+        <p>{{ project.description || 'No description' }}</p>
+        <div class="data-card__meta">Owner ID: {{ project.ownerId }}</div>
+        <div class="data-card__actions">
+          <a [routerLink]="['/projects', project.id, 'edit']" class="btn btn--secondary btn--sm">Edit</a>
+          <button
+            type="button"
+            class="btn btn--danger btn--sm"
+            [disabled]="deletingId() === project.id"
+            (click)="deleteProject(project.id)"
+          >
+            Delete
+          </button>
+        </div>
+      </article>
+    }
+  </div>
+}

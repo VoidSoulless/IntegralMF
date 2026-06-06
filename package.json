@@ -1,0 +1,20 @@
+{
+  "name": "integralmf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IntegralMF monorepo — Project Management System (Spring WebFlux + Angular)",
+  "workspaces": [
+    "Frontend"
+  ],
+  "scripts": {
+    "start:backend": "mvn -f Backend/pom.xml spring-boot:run",
+    "start:frontend": "npm run start -w integralmf-frontend",
+    "build:backend": "mvn -f Backend/pom.xml package -DskipTests",
+    "build:frontend": "npm run build -w integralmf-frontend",
+    "build": "npm run build:backend && npm run build:frontend",
+    "install:frontend": "npm install -w integralmf-frontend"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

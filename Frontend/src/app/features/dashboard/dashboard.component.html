@@ -1,0 +1,38 @@
+<app-page-header title="Dashboard" subtitle="Overview of your workspace" />
+
+@if (loading()) {
+  <app-loading-spinner message="Loading dashboard..." />
+} @else if (error()) {
+  <app-error-state message="Could not load dashboard data." (retry)="load()" />
+} @else {
+  <div class="stats-grid">
+    <article class="stat-card card">
+      <p class="stat-label">Projects</p>
+      <p class="stat-value">{{ projects().length }}</p>
+    </article>
+    <article class="stat-card card">
+      <p class="stat-label">Tasks</p>
+      <p class="stat-value">{{ tasks().length }}</p>
+    </article>
+    <article class="stat-card card">
+      <p class="stat-label">In progress</p>
+      <p class="stat-value">{{ taskCountByStatus('IN_PROGRESS') }}</p>
+    </article>
+    <article class="stat-card card">
+      <p class="stat-label">Completed</p>
+      <p class="stat-value">{{ taskCountByStatus('DONE') }}</p>
+    </article>
+  </div>
+
+  <section class="dashboard-section card">
+    <div class="section-head">
+      <h2>Quick actions</h2>
+    </div>
+    <div class="quick-actions">
+      <a routerLink="/projects/new" class="btn btn--primary">New project</a>
+      <a routerLink="/tasks/new" class="btn btn--secondary">New task</a>
+      <a routerLink="/projects" class="btn btn--ghost">View projects</a>
+      <a routerLink="/tasks" class="btn btn--ghost">View tasks</a>
+    </div>
+  </section>
+}

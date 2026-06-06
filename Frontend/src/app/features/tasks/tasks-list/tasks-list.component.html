@@ -1,0 +1,54 @@
+<app-page-header title="Tasks" subtitle="Track work across your projects">
+  <a routerLink="/tasks/new" class="btn btn--primary">New task</a>
+</app-page-header>
+
+@if (loading()) {
+  <app-loading-spinner message="Loading tasks..." />
+} @else if (error()) {
+  <app-error-state message="Could not load tasks." (retry)="load()" />
+} @else if (!tasks().length) {
+  <app-empty-state
+    title="No tasks yet"
+    message="Create tasks and assign them to projects."
+    actionLabel="Create task"
+    actionLink="/tasks/new"
+  />
+} @else {
+  <div class="table-card card">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Status</th>
+          <th>Project</th>
+          <th>Assigned</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (task of tasks(); track task.id) {
+          <tr>
+            <td>
+              <strong>{{ task.title }}</strong>
+              <p class="table-sub">{{ task.description || '—' }}</p>
+            </td>
+            <td><span class="badge">{{ task.status }}</span></td>
+            <td>{{ task.projectId }}</td>
+            <td>{{ task.assignedUserId ?? '—' }}</td>
+            <td class="table-actions">
+              <a [routerLink]="['/tasks', task.id, 'edit']" class="btn btn--secondary btn--sm">Edit</a>
+              <button
+                type="button"
+                class="btn btn--danger btn--sm"
+                [disabled]="deletingId() === task.id"
+                (click)="deleteTask(task.id)"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

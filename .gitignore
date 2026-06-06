@@ -1,0 +1,42 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.local
+.env.*.local
+*.env
+
+# Backend (Maven / Java)
+Backend/target/
+Backend/pom.xml.tag
+Backend/pom.releaseBackup
+Backend/*.jar
+Backend/*.war
+Backend/*.ear
+
+# Frontend (Node / Angular)
+Frontend/node_modules/
+Frontend/dist/
+Frontend/tmp/
+Frontend/out-tsc/
+Frontend/.angular/
+Frontend/coverage/
+Frontend/bazel-out/
+Frontend/npm-debug.log*
+Frontend/yarn-error.log*
+
+# Root (npm workspaces may hoist dependencies)
+node_modules/

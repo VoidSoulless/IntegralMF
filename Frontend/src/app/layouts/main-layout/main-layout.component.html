@@ -1,0 +1,55 @@
+<div class="app-shell" [class.app-shell--sidebar-open]="sidebarOpen()">
+  <aside class="sidebar" aria-label="Main navigation">
+    <div class="sidebar__brand">
+      <span class="sidebar__logo">IMF</span>
+      <span class="sidebar__title">IntegralMF</span>
+    </div>
+
+    <nav class="sidebar__nav">
+      @for (item of navItems; track item.path) {
+        <a
+          class="sidebar__link"
+          [routerLink]="item.path"
+          routerLinkActive="sidebar__link--active"
+          (click)="closeSidebar()"
+        >
+          <span class="sidebar__icon" aria-hidden="true">{{ item.icon }}</span>
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+
+    <div class="sidebar__footer">
+      @if (auth.currentUser(); as user) {
+        <p class="sidebar__user">{{ user.username }}</p>
+      }
+    </div>
+  </aside>
+
+  @if (sidebarOpen()) {
+    <button
+      type="button"
+      class="sidebar-backdrop"
+      aria-label="Close menu"
+      (click)="closeSidebar()"
+    ></button>
+  }
+
+  <div class="app-main">
+    <header class="topbar">
+      <button type="button" class="icon-btn topbar__menu" (click)="toggleSidebar()" aria-label="Open menu">
+        ☰
+      </button>
+
+      <div class="topbar__spacer"></div>
+
+      <app-theme-toggle />
+
+      <button type="button" class="btn btn--ghost" (click)="logout()">Sign out</button>
+    </header>
+
+    <main class="page-content">
+      <router-outlet />
+    </main>
+  </div>
+</div>
