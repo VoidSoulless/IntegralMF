@@ -1,5 +1,5 @@
 export const environment = {
   production: false,
-  apiBaseUrl: '/api',
-  authUrl: '/auth',
+  apiBaseUrl: 'http://127.0.0.1:8080/api',
+  authUrl: 'http://127.0.0.1:8080/auth',
 };

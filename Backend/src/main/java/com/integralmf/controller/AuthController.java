@@ -21,7 +21,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public Mono<LoginResponse> login(@Valid @RequestBody Mono<LoginRequest> request) {
-        return request.flatMap(authService::login);
+    public Mono<LoginResponse> login(@Valid @RequestBody LoginRequest request) {
+        return authService.login(request);
     }
 }

@@ -13,6 +13,11 @@ import reactor.core.publisher.Mono;
 @Component
 public class AdminUserSeeder {
 
+    private static final String ADMIN_USERNAME = "admin";
+    private static final String ADMIN_EMAIL = "admin@integralmf.com";
+    private static final String ADMIN_PASSWORD = "admin123";
+    private static final String ADMIN_ROLE = "ADMIN";
+
     private static final Logger log = LoggerFactory.getLogger(AdminUserSeeder.class);
 
     private final UserRepository userRepository;
@@ -24,23 +29,35 @@ public class AdminUserSeeder {
     }
 
     @EventListener(ApplicationReadyEvent.class)
-    public void seedDefaultAdmin() {
-        userRepository.count()
-                .flatMap(count -> {
-                    if (count > 0) {
-                        return Mono.empty();
+    public void ensureDefaultAdmin() {
+        userRepository.findByUsername(ADMIN_USERNAME)
+                .flatMap(existing -> {
+                    String encoded = passwordEncoder.encode(ADMIN_PASSWORD);
+                    if (passwordEncoder.matches(ADMIN_PASSWORD, existing.getPassword())) {
+                        log.debug("Default admin user already configured");
+                        return Mono.just(existing);
                     }
-
+                    existing.setPassword(encoded);
+                    existing.setEmail(ADMIN_EMAIL);
+                    existing.setRole(ADMIN_ROLE);
+                    return userRepository.save(existing)
+                            .doOnSuccess(user -> log.info(
+                                    "Default admin password reset (username: {}, password: {})",
+                                    ADMIN_USERNAME,
+                                    ADMIN_PASSWORD));
+                })
+                .switchIfEmpty(Mono.defer(() -> {
                     User admin = new User();
-                    admin.setUsername("admin");
-                    admin.setEmail("admin@integralmf.com");
-                    admin.setPassword(passwordEncoder.encode("admin123"));
-                    admin.setRole("ADMIN");
-
+                    admin.setUsername(ADMIN_USERNAME);
+                    admin.setEmail(ADMIN_EMAIL);
+                    admin.setPassword(passwordEncoder.encode(ADMIN_PASSWORD));
+                    admin.setRole(ADMIN_ROLE);
                     return userRepository.save(admin)
                             .doOnSuccess(user -> log.info(
-                                    "Default admin user created (username: admin, password: admin123)"));
-                })
+                                    "Default admin user created (username: {}, password: {})",
+                                    ADMIN_USERNAME,
+                                    ADMIN_PASSWORD));
+                }))
                 .subscribe();
     }
 }

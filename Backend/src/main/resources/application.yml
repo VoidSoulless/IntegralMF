@@ -4,16 +4,16 @@ spring:
 
   # R2DBC (reactive)
   r2dbc:
-    url: ${SPRING_R2DBC_URL:r2dbc:postgresql://ep-crimson-shape-amwbiqeo.c-5.us-east-1.aws.neon.tech/neondb?sslMode=require}
-    username: ${DB_USERNAME:neondb_owner}
-    password: ${DB_PASSWORD:npg_OFu1kxTZSs5i}
+    url: ${SPRING_R2DBC_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
     pool:
       initial-size: 4
       max-size: 16
 
   # JDBC solo para Flyway (migraciones)
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://ep-crimson-shape-amwbiqeo.c-5.us-east-1.aws.neon.tech/neondb?sslmode=require}
+    url: ${SPRING_DATASOURCE_URL}
     username: ${spring.r2dbc.username}
     password: ${spring.r2dbc.password}
     driver-class-name: org.postgresql.Driver
@@ -31,7 +31,7 @@ server:
 
 app:
   jwt:
-    secret: ${JWT_SECRET:integralmf-dev-secret-change-in-production-256bits-min}
+    secret: ${JWT_SECRET}
     expiration-ms: ${JWT_EXPIRATION_MS:86400000}
 
 logging:

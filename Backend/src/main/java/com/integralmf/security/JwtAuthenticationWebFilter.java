@@ -27,9 +27,17 @@ public class JwtAuthenticationWebFilter implements WebFilter {
 
         String token = authorization.substring(7);
 
-        return jwtService.getAuthentication(token)
-                .flatMap(authentication -> chain.filter(exchange)
-                        .contextWrite(ReactiveSecurityContextHolder.withAuthentication(authentication)))
-                .onErrorResume(ex -> chain.filter(exchange));
+       return jwtService.getAuthentication(token)
+        .doOnNext(auth ->
+                System.out.println("Authentication creada: " + auth.getName()))
+        .doOnError(error -> {
+                System.out.println("ERROR JWT:");
+                error.printStackTrace();
+        })
+        .flatMap(authentication ->
+                chain.filter(exchange)
+                        .contextWrite(
+                                ReactiveSecurityContextHolder.withAuthentication(authentication)))
+        .onErrorResume(ex -> chain.filter(exchange));
     }
 }
